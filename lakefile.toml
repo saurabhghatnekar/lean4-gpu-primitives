@@ -1,6 +1,10 @@
 name = "lean4-gpu-primitives"
-version = "0.2.0"
+version = "0.2.1"
 defaultTargets = ["GpuPrimitives"]
 
 [[lean_lib]]
 name = "GpuPrimitives"
+
+[[lean_exe]]
+name = "conformance"
+root = "Conformance"

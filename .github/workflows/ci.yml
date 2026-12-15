@@ -28,3 +28,8 @@ jobs:
             echo "ERROR: Found disallowed axiom (sorryAx or Lean.ofReduceBool)!"
             exit 1
           fi
+
+      - name: Run executable Lean 4 conformance oracle (211,516 bit-exact checks)
+        run: |
+          lake build conformance
+          python3 tests/test_conformance.py
