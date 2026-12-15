@@ -1,5 +1,9 @@
 # lean4-gpu-primitives
 
+[![Lean 4 Build & Axiom Audit](https://github.com/saurabhghatnekar/lean4-gpu-primitives/actions/workflows/ci.yml/badge.svg)](https://github.com/saurabhghatnekar/lean4-gpu-primitives/actions/workflows/ci.yml)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0-18181B.svg)](https://github.com/leanprover/lean4)
+[![License](https://img.shields.io/badge/License-Apache_2.0-D4480F.svg)](LICENSE)
+
 Zero-dependency Lean 4 (`v4.36.0`) formal verification primitives for low-level GPU kernels (NVIDIA Hopper / Blackwell SM90 / SM100 PTX, Triton TLX, and CUTLASS).
 
 Built to compile in seconds in CI with **no Mathlib dependency**, **no floating-point axioms**, **no `sorry`**, and **no `native_decide`**.
