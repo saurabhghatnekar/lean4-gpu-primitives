@@ -1,0 +1,6 @@
+name = "lean4-gpu-primitives"
+version = "0.1.0"
+defaultTargets = ["GpuPrimitives"]
+
+[[lean_lib]]
+name = "GpuPrimitives"

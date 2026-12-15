@@ -1,0 +1,30 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4 (elan)
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build GpuPrimitives
+        run: lake build
+
+      - name: Audit axioms (zero sorry, zero native_decide)
+        run: |
+          OUTPUT=$(lake env lean scripts/audit_axioms.lean)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -qE "sorryAx|Lean\.ofReduceBool"; then
+            echo "ERROR: Found disallowed axiom (sorryAx or Lean.ofReduceBool)!"
+            exit 1
+          fi
